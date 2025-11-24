@@ -18,8 +18,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/administrar")
 @RequiredArgsConstructor
-public class
-AdministracionController {
+public class AdministracionController {
 
     @Autowired
     private ServicioAdministracion sa;

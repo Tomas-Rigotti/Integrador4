@@ -19,22 +19,24 @@ spring:
             uri: lb://microservicio-admin
             predicates:
               - Path=/api/admin/**
-          - id: microservicio_monopatin
-            uri: lb://microservicio_monopatin
+          - id: microservicio-monopatin
+            uri: lb://microservicio-monopatin
             predicates:
               - Path=/api/monopatines/**
           - id: microservicioparada
             uri: lb://microservicioparada
             predicates:
               - Path=/api/paradas/**
-          - id: microservicio_user
-            uri: lb://microservicio_user
+          - id: microservicio-user
+            uri: lb://microservicio-user
             predicates:
               - Path=/api/users/**
-          - id: microservicio_viaje
-            uri: lb://microservicio_viaje
+          - id: microservicio-viaje
+            uri: lb://microservicio-viaje
             predicates:
-              - Path=/api/viajes/**
+              - Path=/viajes/**
+              - Path=/precios/**
+              - Path=/pausa/**
 logging:
   level:
     org.springframework.cloud.gateway: DEBUG
