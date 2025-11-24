@@ -15,10 +15,14 @@ spring:
     gateway:
       mvc:
         routes:
+          - - id: microservicio-mantenimiento
+          - uri: lb://microservicio-mantenimiento
+          - predicates:
+            - Path=/mantenimiento/**
           - id: microservicio-admin
             uri: lb://microservicio-admin
             predicates:
-              - Path=/api/admin/**
+              - Path=/api/administrar/**
           - id: microservicio-monopatin
             uri: lb://microservicio-monopatin
             predicates:
