@@ -1,11 +1,16 @@
 server:
   port: ${PORT:${SERVER_PORT:0}}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+application-description: Monopatin API
+application-version: 1.0
 spring:
   application:
     name: microservicio-monopatin
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/monopatines?createDatabaseIfNotExist=true
+    url: jdbc:mysql://localhost:3311/monopatines?createDatabaseIfNotExist=true
     username: root
   jpa:
     hibernate:

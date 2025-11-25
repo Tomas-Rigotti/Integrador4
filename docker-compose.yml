@@ -1,28 +1,136 @@
+version: '3.8'
+
 services:
-  db:
-    image: mysql:8.0
-    container_name: arqui-mysql-db
-    restart: always
+  parada-db:
+    image: mysql:8.3.0
+    container_name: parada-db
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: 1
-      MYSQL_DATABASE: arquiDB
+      MYSQL_DATABASE: parada
     ports:
-      - "3306:3306"
+      - "3309:3306"
+    networks:
+      - app-network
     volumes:
-      - arqui-db-data:/var/lib/mysql
+      - parada_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
-#  phpmyadmin:
-#    image: phpmyadmin/phpmyadmin
-#    container_name: arqui-phpmyadmin
-#    restart: always
-#    environment:
-#      PMA_HOST: db
-#      PMA_USER: root
-#      PMA_PASSWORD:
-#    ports:
-#      - "8080:80"
-#    depends_on:
-#      - db
+  usuario-db:
+    image: mysql:8.3.0
+    container_name: usuario-db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+      MYSQL_DATABASE: user
+    ports:
+      - "3310:3306"
+    networks:
+      - app-network
+    volumes:
+      - usuario_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  monopatin-db:
+    image: mysql:8.3.0
+    container_name: monopatin-db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+      MYSQL_DATABASE: monopatin
+    ports:
+      - "3311:3306"
+    networks:
+      - app-network
+    volumes:
+      - monopatin_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  viaje-db:
+    image: mysql:8.3.0
+    container_name: viaje-db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+      MYSQL_DATABASE: viaje
+    ports:
+      - "3312:3306"
+    networks:
+      - app-network
+    volumes:
+      - viaje_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mantenimiento-db:
+      container_name: mantenimiento-db
+      image: mongo:7.0.11
+      command:
+        - --auth
+      environment:
+        MONGO_INITDB_ROOT_USERNAME: root
+        MONGO_INITDB_ROOT_PASSWORD: password
+        MONGO_INITDB_DATABASE: mantenimiento
+      ports:
+        - "127.0.0.1:27017:27017"
+
+
+  admin-db:
+    image: mysql:8.3.0
+    container_name: admin-db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+      MYSQL_DATABASE: admin
+    ports:
+      - "3314:3306"
+    networks:
+      - app-network
+    volumes:
+      - admin_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-db:
+    image: mysql:8.3.0
+    container_name: auth-db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+      MYSQL_DATABASE: admin
+    ports:
+      - "3315:3306"
+    networks:
+      - app-network
+    volumes:
+      - auth_data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD-SHELL", "mysqladmin ping -h localhost --silent" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  app-network:
+    driver: bridge
 
 volumes:
-  arqui-db-data:
+  parada_data:
+  usuario_data:
+  admin_data:
+#  mantenimiento_data:
+  monopatin_data:
+  viaje_data:
+  auth_data:

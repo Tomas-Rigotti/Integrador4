@@ -11,6 +11,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Component;
+
 import javax.crypto.SecretKey;
 import java.util.Arrays;
 import java.util.Collection;
@@ -33,25 +34,25 @@ public class TokenProvider {
     private final int tokenValidityInMilliseconds;
 
     public TokenProvider() {
-        byte[] keyBytes = Decoders.BASE64.decode(SECRET);
+        byte[] keyBytes = Decoders.BASE64.decode( SECRET );
         this.key = Keys.hmacShaKeyFor( keyBytes );
-        this.jwtParser = Jwts.parser().verifyWith(key).build();
+        this.jwtParser = Jwts.parser().verifyWith( key ).build();
         this.tokenValidityInMilliseconds = 1000 * 86400; // valido por 1 dia.
     }
 
-    public String createToken(Authentication authentication) {
-        String authorities = authentication.getAuthorities().stream().map(GrantedAuthority::getAuthority).collect(Collectors.joining(","));
+    public String createToken( Authentication authentication ) {
+        String authorities = authentication.getAuthorities().stream().map( GrantedAuthority::getAuthority ).collect( Collectors.joining(",") );
 
-        long now = (new Date()).getTime();
-        Date validity = new Date(now + this.tokenValidityInMilliseconds);
+        long now = ( new Date() ).getTime();
+        Date validity = new Date( now + this.tokenValidityInMilliseconds );
 
         return Jwts
                 .builder()
-                .subject(authentication.getName())
-                .claim(AUTHORITIES_KEY, authorities)
+                .subject( authentication.getName() )
+                .claim( AUTHORITIES_KEY, authorities )
                 .signWith( key )
                 .expiration(validity)
-                .issuedAt(new Date())
+                .issuedAt( new Date() )
                 .compact();
     }
 
@@ -69,29 +70,29 @@ public class TokenProvider {
         return new UsernamePasswordAuthenticationToken(principal, token, authorities);
     }
 
-    public boolean validateToken(String authToken) {
+    public boolean validateToken( String authToken ) {
         try {
             final var claims = Jwts.parser().verifyWith(this.key).build().parseSignedClaims(authToken);
-            this.checkTokenExpiration(claims);
+            this.checkTokenExpiration( claims );
             return true;
-        } catch (UnsupportedJwtException e) {
-            log.trace(INVALID_JWT_TOKEN, e);
-        } catch (MalformedJwtException e) {
-            log.trace(INVALID_JWT_TOKEN, e);
-        } catch (SignatureException e) {
-            log.trace(INVALID_JWT_TOKEN, e);
-        } catch (IllegalArgumentException e) {
+        } catch ( UnsupportedJwtException e ) {
+            log.trace(INVALID_JWT_TOKEN, e );
+        } catch ( MalformedJwtException e ) {
+            log.trace(INVALID_JWT_TOKEN, e );
+        } catch ( SignatureException e ) {
+            log.trace(INVALID_JWT_TOKEN, e );
+        } catch ( IllegalArgumentException e ) {
             log.error("Token validation error {}", e.getMessage());
         }
         return false;
     }
 
-    private void checkTokenExpiration(Jws<Claims> token){
+    private void checkTokenExpiration( Jws<Claims> token ){
         try {
             final var payload = token.getPayload();
-            if (payload.getExpiration().before(new Date()) || payload.getIssuedAt().after( new Date((new Date()).getTime() + this.tokenValidityInMilliseconds)))
+            if ( payload.getExpiration().before(new Date()) || payload.getIssuedAt().after( new Date((new Date()).getTime() + this.tokenValidityInMilliseconds) ) )
                 throw new ExpiredJwtException(null, null, null);
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             throw new ExpiredJwtException(null, null, null);
         }
     }

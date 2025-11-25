@@ -2,6 +2,6 @@ spring:
   profiles:
     active: default
   application:
-    name: microservicioparada
+    name: microservicio-parada
   config:
     import: optional:configserver:http://localhost:8081

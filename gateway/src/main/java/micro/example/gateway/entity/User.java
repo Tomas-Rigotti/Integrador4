@@ -3,7 +3,7 @@ package micro.example.gateway.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.security.core.userdetails.UserDetails;
+
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
@@ -15,15 +15,16 @@ import java.util.Set;
 @EqualsAndHashCode
 @NoArgsConstructor
 @AllArgsConstructor
-public class User {
+public class User{
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue( strategy = GenerationType.IDENTITY )
     private Long id;
 
-    @Column(nullable = false)
+    @Column( nullable = false )
     private String username;
 
-    @Column(nullable = false)
+    @Column( nullable = false )
     private String password;
 
     @JsonIgnore
@@ -35,11 +36,11 @@ public class User {
     )
     private Set<Authority> authorities = new HashSet<>();
 
-    public User(final String username) {
+    public User( final String username ) {
         this.username = username.toLowerCase();
     }
 
-    public void setAuthorities(final Collection<Authority> authorities) {
-        this.authorities = new HashSet<>(authorities);
+    public void setAuthorities( final Collection<Authority> authorities ) {
+        this.authorities = new HashSet<>( authorities );
     }
 }

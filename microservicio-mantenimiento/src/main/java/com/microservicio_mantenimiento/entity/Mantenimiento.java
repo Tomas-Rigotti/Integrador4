@@ -1,14 +1,17 @@
 package com.microservicio_mantenimiento.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
 
-@Entity
+@Document
+@Data
 public class Mantenimiento {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
     private Long id_monopatin;
     private LocalDate inicio;
     private LocalDate fin;
@@ -25,11 +28,11 @@ public class Mantenimiento {
     public Mantenimiento() {
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 

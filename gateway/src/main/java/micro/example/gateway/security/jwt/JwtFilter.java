@@ -15,43 +15,44 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
+
 import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class JwtFilter extends OncePerRequestFilter {
 
-    private final Logger log = LoggerFactory.getLogger(JwtFilter.class);
+    private final Logger log = LoggerFactory.getLogger( JwtFilter.class );
 
     public static final String AUTHORIZATION_HEADER = "Authorization";
 
     private final TokenProvider tokenProvider;
 
-    public JwtFilter(TokenProvider tokenProvider) {
+    public JwtFilter( TokenProvider tokenProvider ) {
         this.tokenProvider = tokenProvider;
     }
 
     @Override
     public void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        String jwt = resolveToken(request);
+        String jwt = resolveToken( request );
         try {
-            if (StringUtils.hasText(jwt) && this.tokenProvider.validateToken(jwt)) {
-                Authentication authentication = this.tokenProvider.getAuthentication(jwt);
+            if ( StringUtils.hasText(jwt) && this.tokenProvider.validateToken( jwt ) ) {
+                Authentication authentication = this.tokenProvider.getAuthentication( jwt );
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
-        } catch (ExpiredJwtException e) {
-            log.info("REST request UNAUTHORIZED - La sesión expiro." );
-            response.setStatus(498);
-            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-            response.getWriter().write(new JwtErrorDTO().toJson());
+        } catch ( ExpiredJwtException e ) {
+            log.info( "REST request UNAUTHORIZED - La sesión ha expirado." );
+            response.setStatus( 498 );
+            response.setContentType( MediaType.APPLICATION_JSON_VALUE );
+            response.getWriter().write( new JwtErrorDTO().toJson() );
             return;
         }
         filterChain.doFilter(request, response);
     }
 
-    private String resolveToken(HttpServletRequest request) {
-        String bearerToken = request.getHeader(AUTHORIZATION_HEADER);
-        if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")){
-            return bearerToken.substring(7);
+    private String resolveToken( HttpServletRequest request ) {
+        String bearerToken = request.getHeader( AUTHORIZATION_HEADER );
+        if ( StringUtils.hasText( bearerToken ) && bearerToken.startsWith( "Bearer " ) ) {
+            return bearerToken.substring(7 );
         }
         return null;
     }
@@ -66,8 +67,8 @@ public class JwtFilter extends OncePerRequestFilter {
         public String toJson() {
             try {
                 return new ObjectMapper().writeValueAsString(this);
-            } catch (RuntimeException | JsonProcessingException ex) {
-                return String.format("{ message: %s }", this.message);
+            } catch (RuntimeException | JsonProcessingException ex ) {
+                return String.format("{ message: %s }", this.message );
             }
         }
     }

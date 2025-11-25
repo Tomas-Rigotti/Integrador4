@@ -15,26 +15,26 @@ spring:
     gateway:
       mvc:
         routes:
-          - - id: microservicio-mantenimiento
-          - uri: lb://microservicio-mantenimiento
-          - predicates:
-            - Path=/mantenimiento/**
+          - id: microservicio-mantenimiento
+            uri: lb://microservicio-mantenimiento
+            predicates:
+              - Path=/mantenimiento/**
           - id: microservicio-admin
             uri: lb://microservicio-admin
             predicates:
-              - Path=/api/administrar/**
+              - Path=/administrar/**
           - id: microservicio-monopatin
             uri: lb://microservicio-monopatin
             predicates:
-              - Path=/api/monopatines/**
-          - id: microservicioparada
-            uri: lb://microservicioparada
+              - Path=/monopatines/**
+          - id: microservicio-parada
+            uri: lb://microservicio-parada
             predicates:
-              - Path=/api/paradas/**
+              - Path=/paradas/**
           - id: microservicio-user
             uri: lb://microservicio-user
             predicates:
-              - Path=/api/users/**
+              - Path=/users/**
           - id: microservicio-viaje
             uri: lb://microservicio-viaje
             predicates:
@@ -44,4 +44,3 @@ spring:
 logging:
   level:
     org.springframework.cloud.gateway: DEBUG
-

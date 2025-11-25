@@ -4,12 +4,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import micro.example.gateway.security.jwt.TokenProvider;
-import micro.example.gateway.dto.login.LoginDTO;
+import micro.example.gateway.service.dto.login.LoginDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,19 +24,20 @@ public class JwtController {
     private final AuthenticationManager authenticationManagerBuilder;
 
     @PostMapping
-    public ResponseEntity<String> authenticate(@RequestBody @Valid LoginDTO loginDTO){
-        try{
+    public ResponseEntity<String> authenticate(@RequestBody @Valid LoginDTO loginDTO) {
+        try {
             Authentication authentication = authenticationManagerBuilder.authenticate(
                     new UsernamePasswordAuthenticationToken(loginDTO.getUsername(), loginDTO.getPassword())
             );
+
             String jwt = tokenProvider.createToken(authentication);
             return ResponseEntity.ok().body(jwt);
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciales invalidas");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
         }
     }
 
-    static class JwtToken{
+    static class JwtToken {
         private String idToken;
 
         public JwtToken(String idToken) {
@@ -53,6 +53,5 @@ public class JwtController {
             this.idToken = idToken;
         }
     }
+
 }
-
-

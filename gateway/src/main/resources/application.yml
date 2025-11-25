@@ -3,12 +3,5 @@ spring:
     name: gateway
   config:
     import: optional:configserver:http://localhost:8081
-  datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3311/auth?createDatabaseIfNotExist=true
-    username: root
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    database: mysql
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration

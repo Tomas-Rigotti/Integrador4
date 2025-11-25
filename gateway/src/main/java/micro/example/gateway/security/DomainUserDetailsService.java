@@ -33,9 +33,9 @@ public class DomainUserDetailsService implements UserDetailsService {
         log.debug("Authenticating {}", username);
 
         return userRepository
-                .findOneWithAuthoritiesByUsernameIgnoreCase( username.toLowerCase() )
-                .map( this::createSpringSecurityUser )
-                .orElseThrow( () -> new UsernameNotFoundException( "El usuario " + username + " no existe" ) );
+            .findOneWithAuthoritiesByUsernameIgnoreCase( username.toLowerCase() )
+            .map( this::createSpringSecurityUser )
+            .orElseThrow( () -> new UsernameNotFoundException( "El usuario " + username + " no existe" ) );
     }
 
     private UserDetails createSpringSecurityUser( User user ) {
